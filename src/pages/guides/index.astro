@@ -1,0 +1,124 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import SchemaMarkup from '../../components/SchemaMarkup.astro';
+import config from '../../data/config.json';
+import { getCollection } from 'astro:content';
+
+const title = `Guides & Conseils Pose de Fenêtre Isère (38) | Le Blog Rénovation`;
+const description = `Retrouvez tous nos articles et guides de menuiserie rédigés par des thermiciens en Isère. Choix du vitrage, aides ANAH zone H1c, et altitude.`;
+
+// Fetch and sort guides by pubDate descending
+let guides = [];
+try {
+  guides = await getCollection('guides');
+  guides.sort((a, b) => new Date(b.data.pubDate).getTime() - new Date(a.data.pubDate).getTime());
+} catch (e) {
+  console.error("Error loading guides collection:", e);
+}
+
+function formatDate(dateString: Date) {
+  const options: Intl.DateTimeFormatOptions = { year: 'numeric', month: 'long', day: 'numeric' };
+  return new Date(dateString).toLocaleDateString('fr-FR', options);
+}
+---
+
+<Layout title={title} description={description}>
+  <SchemaMarkup
+    slot="head"
+    pageUrl={Astro.url.href}
+    pageTitle={title}
+    pageDescription={description}
+    breadcrumbItems={[
+      { label: "Accueil", href: "/" },
+      { label: "Guides" }
+    ]}
+  />
+
+  <Breadcrumb items={[
+    { label: "Accueil", href: "/" },
+    { label: "Guides & Dossiers Rénovation" }
+  ]} />
+
+  <section class="static-page-section" style="background-color: var(--bg);">
+    <div class="container">
+      <div class="two-column-layout">
+        
+        <!-- Main Content (Blog Roll) -->
+        <div class="static-main-content no-card">
+          <h1 style="margin-bottom: 15px;">Dossiers Experts &amp; Guides Rénovation Isère</h1>
+          <p style="font-size: 16.5px; color: var(--text-muted); line-height: 1.6; margin-bottom: 35px;">
+            Réussir ses travaux de vitrage en Isère requiert d'anticiper les contraintes climatiques alpines (vent, froid intense de la zone H1c, charges de neige) et d'équilibrer correctement les pressions d'altitude. Nos experts partagent leurs conseils techniques sur les prix, les matériaux et les subventions d'État 2026.
+          </p>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px;">
+            {guides.map((guide) => (
+              <article style="background: white; border: 1px solid var(--border-color); border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; justify-content: space-between; transition: var(--transition);" class="guide-article-card">
+                <div>
+                  <div style="position: relative; overflow: hidden; aspect-ratio: 16/10; background: var(--primary-light);">
+                    <img 
+                      src={guide.data.image} 
+                      alt={guide.data.imageAlt} 
+                      style="width: 100%; height: 100%; object-fit: cover; transition: var(--transition);"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div style="padding: 20px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 11.5px; color: var(--text-muted);">
+                      <span>🗓️ {formatDate(guide.data.pubDate)}</span>
+                      <span>👤 Par {guide.data.author.split(',')[0]}</span>
+                    </div>
+                    <h3 style="font-family: var(--font-heading); font-size: 18px; font-weight: 850; color: var(--primary); margin: 0 0 10px; line-height: 1.35;">
+                      <a href={`/guides/${guide.id}/`} style="color: inherit; text-decoration: none;">{guide.data.title}</a>
+                    </h3>
+                    <p style="font-size: 13.5px; color: var(--text-muted); line-height: 1.5; margin: 0;">
+                      {guide.data.description}
+                    </p>
+                  </div>
+                </div>
+                <div style="padding: 15px 20px; border-top: 1px solid var(--primary-light); background: #fafafa; text-align: right;">
+                  <a href={`/guides/${guide.id}/`} style="font-weight: 700; font-size: 13px; color: var(--accent); text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">
+                    Lire l'article &rarr;
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+
+        <!-- Sidebar Section -->
+        <aside class="static-sidebar">
+          <div class="sidebar-widget bg-teal-gradient">
+            <h3>Des projets de fenêtres ?</h3>
+            <p>
+              Comparez gratuitement 3 devis de poseurs qualifiés RGE de l'Isère. Estimez vos subventions d'État 2026.
+            </p>
+            <a href="/devis/" class="sidebar-cta-gold">Demander un Devis</a>
+          </div>
+
+          <div class="sidebar-widget">
+            <h3>Rubriques Clés</h3>
+            <ul style="list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 13.5px;">
+              <li><a href="/tarifs/">&rarr; Tarifs Menuiserie 2026</a></li>
+              <li><a href="/guide-triple-vitrage/">&rarr; Dossier Triple Vitrage</a></li>
+              <li><a href="/simulateur-economies/">&rarr; Outil Économies Chauffage</a></li>
+              <li><a href="/communes/">&rarr; Nos artisans par ville (38)</a></li>
+            </ul>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .guide-article-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--secondary);
+    }
+    .guide-article-card:hover img {
+      transform: scale(1.03);
+    }
+  </style>
+</Layout>

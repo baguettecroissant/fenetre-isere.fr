@@ -1,0 +1,406 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SchemaMarkup from '../components/SchemaMarkup.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import StepsForm from '../components/StepsForm.astro';
+import CityMap from '../components/CityMap.astro';
+import communes from '../data/communes.json';
+import { generateCommuneContent, getDynamicPrices } from '../lib/contentEngine';
+import { getSmartNearbyCommunes } from '../lib/geoLinks';
+
+export async function getStaticPaths() {
+  return communes.map((c) => ({
+    params: { commune: c.slug },
+    props: { commune: c },
+  }));
+}
+
+const { commune } = Astro.props;
+const pageType = 'triple';
+const local = generateCommuneContent(commune, pageType);
+const prices = getDynamicPrices(commune);
+const nearby = getSmartNearbyCommunes(commune.slug, communes, 5, 2);
+
+const title = `Pose de Triple Vitrage à ${commune.nom} (${commune.codePostal}) | Isolation Altitude`;
+const description = `${local.introParagraph} Pourquoi installer du triple vitrage à ${commune.nom} ? Résistance au froid, réduction des parois froides et aides zone H1c en Isère.`;
+
+const breadcrumbItems = [
+  { label: "Accueil", href: "/" },
+  { label: "Villes Isère", href: "/communes/" },
+  { label: `Triple Vitrage ${commune.nom}` }
+];
+---
+
+<Layout title={title} description={description}>
+  <SchemaMarkup
+    slot="head"
+    pageUrl={Astro.url.href}
+    pageTitle={title}
+    pageDescription={description}
+    faqItems={local.faqItems}
+    breadcrumbItems={[
+      { label: "Accueil", href: "/" },
+      { label: "Villes Isère", href: "/communes/" },
+      { label: `Triple Vitrage ${commune.nom}` }
+    ]}
+    communeName={commune.nom}
+  />
+
+  <Breadcrumb items={breadcrumbItems} />
+
+  <!-- Localized Hero Section -->
+  <section style="background: linear-gradient(135deg, rgba(30,64,175,0.08) 0%, rgba(5,150,105,0.04) 100%); padding: 50px 0; border-bottom: 1px solid var(--border-color);">
+    <div class="container">
+      <div class="two-column-layout">
+        <!-- Hero Text -->
+        <div style="display: flex; flex-direction: column; justify-content: center;">
+          <div style="background: var(--primary); color: white; display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 30px; font-size: 12.5px; font-weight: 700; width: max-content; margin-bottom: 20px;">
+            <span>❄️</span> Rénovation Passive — Près de {commune.altitude}m d'altitude
+          </div>
+          <h1 style="font-family: var(--font-heading); font-size: 38px; font-weight: 900; color: var(--primary); line-height: 1.2; margin-bottom: 20px;">
+            Fenêtres Triple Vitrage à <span style="color: var(--secondary);">{commune.nom}</span>
+          </h1>
+          <p style="font-size: 16.5px; line-height: 1.6; color: var(--text); margin-bottom: 25px;">
+            {local.introParagraph}
+          </p>
+          
+          <div style="background: #F0FDF4; border: 1.5px solid var(--secondary); border-left: 4px solid var(--secondary); padding: 18px; border-radius: var(--radius-md); box-shadow: var(--shadow-sm); margin-bottom: 25px;">
+            <div style="font-weight: 800; color: var(--secondary); margin-bottom: 5px; font-size: 14.5px;">🏔️ Résistance Thermique Optimale :</div>
+            <p style="font-size: 13.5px; color: var(--text-muted); margin: 0; line-height: 1.5;">
+              {local.vitrageRecommendation}
+            </p>
+          </div>
+        </div>
+
+        <!-- Hero Form -->
+        <div style="background: white; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 30px 22px; box-shadow: var(--shadow-lg);">
+          <h2 style="font-family: var(--font-heading); font-size: 22px; font-weight: 850; color: var(--primary); text-align: center; margin-bottom: 20px;">
+            De quel budget ai-je besoin ? (3 Devis)
+          </h2>
+          <StepsForm />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Technical Analysis Section -->
+  <section style="padding: 70px 0; background-color: var(--bg);">
+    <div class="container">
+      <div style="text-align: center; max-width: 800px; margin: 0 auto 50px;">
+        <h2 style="font-family: var(--font-heading); font-size: 32px; font-weight: 850; color: var(--primary); margin-bottom: 15px;">
+          Spécificités Techniques du Triple Vitrage à {commune.nom}
+        </h2>
+        <p style="font-size: 16px; color: var(--text-muted);">
+          Pourquoi les contraintes climatiques du 38 exigent un niveau d'isolation supérieur.
+        </p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px;">
+        <div style="background: white; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 25px; box-shadow: var(--shadow-sm);">
+          <div style="font-size: 28px; margin-bottom: 12px;">🏔️</div>
+          <h3 style="font-family: var(--font-heading); font-size: 18.5px; font-weight: 800; color: var(--primary); margin-bottom: 10px;">Comportement en Altitude</h3>
+          <p style="font-size: 14.0px; color: var(--text-muted); line-height: 1.6; margin: 0;">
+            {local.climateContext}
+          </p>
+        </div>
+
+        <div style="background: white; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 25px; box-shadow: var(--shadow-sm);">
+          <div style="font-size: 28px; margin-bottom: 12px;">🧪</div>
+          <h3 style="font-family: var(--font-heading); font-size: 18.5px; font-weight: 800; color: var(--primary); margin-bottom: 10px;">Intercalaire &amp; Gaz Isolants</h3>
+          <p style="font-size: 14.0px; color: var(--text-muted); line-height: 1.6; margin: 0;">
+            L'utilisation d'intercalaires de type <strong>Swisspacer</strong> (Warm Edge) associés au gaz argon ou krypton entre les trois vitres de 4mm permet de descendre le coefficient de transmission thermique globale Uw à <strong>0.8 W/m².K</strong>, éliminant 100% de la condensation hivernale.
+          </p>
+        </div>
+
+        <div style="background: white; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 25px; box-shadow: var(--shadow-sm);">
+          <div style="font-size: 28px; margin-bottom: 12px;">🏗️</div>
+          <h3 style="font-family: var(--font-heading); font-size: 18.5px; font-weight: 800; color: var(--primary); margin-bottom: 10px;">Logistique &amp; Urbanisme</h3>
+          <p style="font-size: 14.0px; color: var(--text-muted); line-height: 1.6; margin: 0;">
+            {local.abfRegulations}
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Double vs Triple Verdict (NEW - unique per commune altitude) -->
+  <section style="padding: 70px 0; background-color: var(--card-bg); border-top: 1px solid var(--border-color);">
+    <div class="container" style="max-width: 900px;">
+      <div style="text-align: center; margin-bottom: 40px;">
+        <h2 style="font-family: var(--font-heading); font-size: 30px; font-weight: 850; color: var(--primary); margin-bottom: 15px;">
+          Double ou Triple Vitrage : Le Verdict pour {commune.nom}
+        </h2>
+        <p style="font-size: 16px; color: var(--text-muted);">
+          Recommandation personnalisée basée sur l'altitude de {commune.altitude} m et le profil énergétique local.
+        </p>
+      </div>
+
+      <div style={`background: white; border: 2px solid ${(commune.altitude || 240) > 500 ? 'var(--secondary)' : 'var(--primary)'}; border-radius: var(--radius-md); padding: 30px; box-shadow: var(--shadow-md);`}>
+        <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+          <span style="font-size: 40px;">{(commune.altitude || 240) > 700 ? '❄️' : (commune.altitude || 240) > 400 ? '🏔️' : '🌡️'}</span>
+          <div style={`background: ${(commune.altitude || 240) > 500 ? 'rgba(5,150,105,0.1)' : 'rgba(30,64,175,0.08)'}; padding: 8px 16px; border-radius: 30px; font-size: 13px; font-weight: 800; color: ${(commune.altitude || 240) > 500 ? 'var(--secondary)' : 'var(--primary)'};`}>
+            Altitude {commune.altitude} m — Zone H1c — {(commune.altitude || 240) > 700 ? 'Montagne' : (commune.altitude || 240) > 400 ? 'Piémont' : (commune.altitude || 240) > 250 ? 'Colline' : 'Plaine'}
+          </div>
+        </div>
+        <div style="font-size: 15px; color: var(--text); line-height: 1.7;" set:html={local.doubleTripleVerdict.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')} />
+      </div>
+
+      <!-- Zoned local profile content -->
+      <div style="background: rgba(30,64,175,0.04); border: 1px solid rgba(30,64,175,0.1); border-radius: var(--radius-md); padding: 25px; margin-top: 30px;">
+        <h3 style="font-family: var(--font-heading); font-size: 18px; font-weight: 800; color: var(--primary); margin-bottom: 15px;">📍 Spécificités territoriales de {commune.nom}</h3>
+        {local.localProfileParagraph.split('\n\n').map((para: string) => (
+          <p style="font-size: 14.5px; color: var(--text); line-height: 1.7; margin-bottom: 15px;">{para}</p>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Table Section -->
+  <section style="padding: 70px 0; background-color: var(--card-bg); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+    <div class="container" style="max-width: 900px;">
+      <div style="text-align: center; margin-bottom: 40px;">
+        <h2 style="font-family: var(--font-heading); font-size: 30px; font-weight: 850; color: var(--primary); margin-bottom: 15px;">
+          Grille de Prix Fenêtres Triple Vitrage à {commune.nom}
+        </h2>
+        <p style="font-size: 15.5px; color: var(--text-muted); max-width: 750px; margin: 0 auto; line-height: 1.6;">
+          {local.tableIntro}
+        </p>
+      </div>
+
+      <div class="table-scroll-wrapper" style="border: 1px solid var(--border-color); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); overflow-x: auto; background: white;">
+        <table class="data-table" style="width: 100%; margin: 0; border-collapse: collapse; min-width: 600px;">
+          <thead>
+            <tr style="background-color: var(--primary-light);">
+              <th style="padding: 15px 20px; text-align: left; color: var(--primary); font-weight: 800;">Matériau / Vitrage</th>
+              <th style="padding: 15px 20px; text-align: left; color: var(--primary); font-weight: 800;">Coefficient Thermique Uw</th>
+              <th style="padding: 15px 20px; text-align: right; color: var(--primary); font-weight: 800;">Fourniture &amp; Pose TTC</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom: 1px solid var(--border-color);">
+              <td style="padding: 15px 20px; font-weight: 600;">PVC Triple Vitrage</td>
+              <td style="padding: 15px 20px; color: var(--text-muted);">Uw 0.8 W/m².K - Profilé 5 chambres</td>
+              <td style="padding: 15px 20px; text-align: right; font-weight: 700; color: var(--primary); font-family: var(--font-mono);">{prices.pvcTriple.min} - {prices.pvcTriple.max} €</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--border-color);">
+              <td style="padding: 15px 20px; font-weight: 600;">Bois Triple Vitrage</td>
+              <td style="padding: 15px 20px; color: var(--text-muted);">Uw 0.9 W/m².K - Pin sylvestre, Mélèze ou Chêne</td>
+              <td style="padding: 15px 20px; text-align: right; font-weight: 700; color: var(--primary); font-family: var(--font-mono);">{prices.boisTriple.min} - {prices.boisTriple.max} €</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--border-color);">
+              <td style="padding: 15px 20px; font-weight: 600;">Alu Triple Vitrage</td>
+              <td style="padding: 15px 20px; color: var(--text-muted);">Uw 0.9 W/m².K - Ouvrants à rupture de pont thermique</td>
+              <td style="padding: 15px 20px; text-align: right; font-weight: 700; color: var(--primary); font-family: var(--font-mono);">{prices.aluTriple.min} - {prices.aluTriple.max} €</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--border-color);">
+              <td style="padding: 15px 20px; font-weight: 600;">Mixte Bois-Alu Triple Vitrage</td>
+              <td style="padding: 15px 20px; color: var(--text-muted);">Uw 0.8 W/m².K - Capotage alu extérieur et intérieur bois</td>
+              <td style="padding: 15px 20px; text-align: right; font-weight: 700; color: var(--primary); font-family: var(--font-mono);">{prices.mixteTriple.min} - {prices.mixteTriple.max} €</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--border-color);">
+              <td style="padding: 15px 20px; font-weight: 600;">Porte-fenêtre Triple Vitrage</td>
+              <td style="padding: 15px 20px; color: var(--text-muted);">Uw 0.9 W/m².K - Fermeture de sécurité 5 points</td>
+              <td style="padding: 15px 20px; text-align: right; font-weight: 700; color: var(--primary); font-family: var(--font-mono);">{prices.porteFenetreTriple.min} - {prices.porteFenetreTriple.max} €</td>
+            </tr>
+            <tr>
+              <td style="padding: 15px 20px; font-weight: 600;">Volet Roulant Intégré Alu</td>
+              <td style="padding: 15px 20px; color: var(--text-muted);">Tablier alu isolé, motorisé io-homecontrol</td>
+              <td style="padding: 15px 20px; text-align: right; font-weight: 700; color: var(--primary); font-family: var(--font-mono);">{prices.voletIsolant.min} - {prices.voletIsolant.max} €</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size: 12px; color: var(--text-muted); margin-top: 15px; text-align: center;">
+        * Tarifs indicatifs TTC pose comprise pour des dimensions standards (115x120cm). Logistique montagne incluse si applicable.
+      </p>
+
+      <div style="margin-top: 35px; background: rgba(30,64,175,0.06); border: 1.5px solid var(--primary); border-radius: var(--radius-md); padding: 25px; text-align: center;">
+        <span style="font-size: 24px; display: block; margin-bottom: 10px;">💰</span>
+        <h3 style="font-family: var(--font-heading); font-size: 18px; font-weight: 850; color: var(--primary); margin-bottom: 5px;">Rendement Thermique &amp; Amortissement :</h3>
+        <p style="font-size: 14.5px; color: var(--text); margin: 0; line-height: 1.5;">
+          {local.savingsEstimate} {local.diagnosticEnergetique}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Installation Steps -->
+  <section style="padding: 70px 0; background-color: var(--bg);">
+    <div class="container" style="max-width: 900px;">
+      <div style="text-align: center; margin-bottom: 50px;">
+        <h2 style="font-family: var(--font-heading); font-size: 32px; font-weight: 850; color: var(--primary); margin-bottom: 15px;">
+          Protocole de Pose d'un Triple Vitrage à {commune.nom}
+        </h2>
+        <p style="font-size: 16px; color: var(--text-muted);">
+          Le poids élevé du triple vitrage (30kg/m²) impose des techniques d'ancrage robustes.
+        </p>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 30px; margin-bottom: 40px;">
+        {local.poseSteps.map((step, idx) => (
+          <div style="display: flex; gap: 20px; background: white; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 25px; box-shadow: var(--shadow-sm);">
+            <div style="background: var(--secondary); color: white; min-width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; font-family: var(--font-heading);">
+              {idx + 1}
+            </div>
+            <div>
+              <h3 style="font-family: var(--font-heading); font-size: 18px; font-weight: 800; color: var(--primary); margin-bottom: 8px;">{step.title}</h3>
+              <p style="font-size: 14px; color: var(--text-muted); line-height: 1.6; margin: 0;">{step.description}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div style="background: var(--primary-light); border: 1px dashed var(--primary); border-radius: var(--radius-md); padding: 22px;">
+        <div style="font-weight: 800; color: var(--primary); margin-bottom: 5px; font-size: 14.5px;">❄️ Résistance climatique :</div>
+        <p style="font-size: 13.5px; color: var(--text); margin: 0; line-height: 1.5;">
+          {local.calendrierRenovation} <strong>Recommandation :</strong> {local.expertTip}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Subsidies Section & Local Map -->
+  <section style="padding: 70px 0; background-color: var(--card-bg); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+    <div class="container">
+      <div class="two-column-layout">
+        <!-- Subsidies -->
+        <div style="display: flex; flex-direction: column; justify-content: center;">
+          <h2 style="font-family: var(--font-heading); font-size: 30px; font-weight: 850; color: var(--primary); margin-bottom: 20px;">
+            Plafonds ANAH Zone H1c &amp; Éco-PTZ
+          </h2>
+          <p style="font-size: 15.5px; line-height: 1.6; color: var(--text); margin-bottom: 25px;">
+            {local.conseilAides}
+          </p>
+          <div style="background: white; border: 1.5px solid var(--border-color); border-radius: var(--radius-md); padding: 20px; box-shadow: var(--shadow-sm);">
+            <h3 style="font-family: var(--font-heading); font-size: 17.5px; font-weight: 800; color: var(--secondary); margin-bottom: 8px;">
+              📍 France Rénov' local : {local.localAgencyName}
+            </h3>
+            <p style="font-size: 13.5px; color: var(--text-muted); margin: 0; line-height: 1.5;">
+              {local.localAgencyDetail}. Obtenez une simulation d'aide gratuite avant de vous engager.
+            </p>
+          </div>
+        </div>
+
+        <!-- Map -->
+        <div>
+          <h3 style="font-family: var(--font-heading); font-size: 18.5px; font-weight: 800; color: var(--primary); margin-bottom: 15px; text-align: center;">
+            Poseurs de triple vitrage à {commune.nom}
+          </h3>
+          <p style="font-size: 13.5px; color: var(--text-muted); text-align: center; margin-bottom: 15px;">
+            {local.marketDataText}
+          </p>
+          <CityMap cityName={commune.nom} zip={commune.codePostal} />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Localized FAQ Section -->
+  <section style="padding: 70px 0; background-color: var(--bg);">
+    <div class="container" style="max-width: 800px;">
+      <h2 style="font-family: var(--font-heading); font-size: 32px; font-weight: 850; color: var(--primary); text-align: center; margin-bottom: 45px;">
+        FAQ Triple Vitrage à {commune.nom}
+      </h2>
+
+      <div style="display: flex; flex-direction: column; gap: 20px;">
+        {local.faqItems.map((faq) => (
+          <div style="background: white; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 25px; box-shadow: var(--shadow-sm);">
+            <h3 style="font-family: var(--font-heading); font-size: 17.5px; font-weight: 800; color: var(--primary); margin: 0 0 10px;">
+              {faq.question}
+            </h3>
+            <p style="font-size: 14.5px; color: var(--text-muted); line-height: 1.6; margin: 0;">
+              {faq.answer}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Selected Guides Section -->
+  <section style="padding: 70px 0; background-color: var(--card-bg); border-top: 1px solid var(--border-color);">
+    <div class="container">
+      <h2 style="font-family: var(--font-heading); font-size: 28px; font-weight: 850; color: var(--primary); text-align: center; margin-bottom: 40px;">
+        📚 Sélection de guides techniques - Massifs Isérois
+      </h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px;">
+        {local.guideLinks.map((guide) => (
+          <div style="background: white; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 22px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: var(--shadow-sm);">
+            <div>
+              <span style="font-size: 11px; font-weight: 800; color: var(--secondary); text-transform: uppercase;">Dossier Isère (38)</span>
+              <h3 style="font-family: var(--font-heading); font-size: 17px; font-weight: 800; color: var(--primary); margin: 8px 0 10px; line-height: 1.3;">
+                {guide.label}
+              </h3>
+              <p style="font-size: 13.5px; color: var(--text-muted); line-height: 1.4; margin-bottom: 15px;">
+                {guide.desc}
+              </p>
+            </div>
+            <a href={guide.href} style="font-weight: 700; font-size: 13px; color: var(--accent); text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">
+              Lire le guide &rarr;
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Localized Internal Linking Hub -->
+  <section style="padding: 60px 0; background-color: var(--primary); color: white;">
+    <div class="container">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px;">
+        
+        <!-- Alternate profiles for same city -->
+        <div>
+          <h3 style="font-family: var(--font-heading); font-weight: 800; font-size: 18.5px; color: white; margin-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 8px;">
+            🔍 Profils Rénovation à {commune.nom}
+          </h3>
+          <ul style="list-style: none; padding: 0; display: flex; flex-direction: column; gap: 12px; font-size: 14.5px;">
+            <li>
+              <a href={`/fenetre-performance-${commune.slug}/`} style="color: rgba(255,255,255,0.85); text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
+                📐 <strong>Performances &amp; Tarifs Fenêtres à {commune.nom}</strong> &rarr;
+              </a>
+            </li>
+            <li>
+              <a href={`/specialiste-fenetre-${commune.slug}/`} style="color: rgba(255,255,255,0.85); text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
+                🛡️ <strong>Aides Locales &amp; Installateurs RGE à {commune.nom}</strong> &rarr;
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Proximity linking (Smart Nearby Communes) -->
+        <div>
+          <h3 style="font-family: var(--font-heading); font-weight: 800; font-size: 18.5px; color: white; margin-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 8px;">
+            📍 Pose de Triple Vitrage à proximité
+          </h3>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px;">
+            {nearby.map((n) => (
+              <a 
+                href={`/triple-vitrage-${n.slug}/`} 
+                style="color: var(--primary); background-color: white; padding: 6px 12px; border-radius: 20px; text-decoration: none; font-weight: 700; transition: var(--transition);"
+                class="nearby-city-link"
+              >
+                {n.nom} ({n.codePostal})
+              </a>
+            ))}
+          </div>
+        </div>
+
+      </div>
+      
+      <div style="margin-top: 40px; text-align: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 30px; font-size: 13px; color: rgba(255,255,255,0.7);">
+        <p style="margin: 0;">{local.sourcesCitation}</p>
+        <p style="margin-top: 10px;"><a href="/communes/" style="color: white; text-decoration: underline;">Voir toutes les communes couvertes en Isère (38)</a></p>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .nearby-city-link:hover {
+      background-color: var(--secondary) !important;
+      color: white !important;
+      transform: translateY(-2px);
+    }
+  </style>
+
+</Layout>

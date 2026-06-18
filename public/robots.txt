@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://fenetre-isere.fr/sitemap-index.xml
+
+# Block admin and utility paths
+Disallow: /api/
+Disallow: /confirmation/
+
+# Block asset paths from crawling
+Disallow: /_astro/

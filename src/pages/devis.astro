@@ -1,0 +1,84 @@
+---
+import Layout from '../layouts/Layout.astro';
+import StepsForm from '../components/StepsForm.astro';
+import SchemaMarkup from '../components/SchemaMarkup.astro';
+import config from '../data/config.json';
+
+const title = `Demande de Devis Fenêtres Isère (38) | Gratuit & Sans Engagement`;
+const description = `Estimez vos aides MaPrimeRénov' 2026 et obtenez 3 devis comparatifs gratuits d'artisans menuisiers RGE locaux en Isère (38).`;
+---
+
+<Layout title={title} description={description}>
+  <SchemaMarkup
+    slot="head"
+    pageUrl={Astro.url.href}
+    pageTitle={title}
+    pageDescription={description}
+  />
+
+  <section class="static-page-section" style="background-color: var(--bg); padding: 50px 0;">
+    <div class="container" style="max-width: 750px;">
+      
+      <!-- Form at the top -->
+      <div style="background: white; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 35px 25px; box-shadow: var(--shadow-lg); margin-bottom: 50px;">
+        <h1 style="text-align: center; font-family: var(--font-heading); font-size: 28px; margin-bottom: 25px; color: var(--primary);">
+          Demande de Devis Rénovation Fenêtres &amp; Aides 2026
+        </h1>
+        <StepsForm />
+      </div>
+
+      <!-- Trust & SEO Content below -->
+      <div class="devis-info-content" style="color: var(--text); line-height: 1.7;">
+        <h2 style="font-family: var(--font-heading); color: var(--primary); font-size: 22px; margin-bottom: 15px;">Pourquoi effectuer votre demande de devis sur notre site ?</h2>
+        <p>
+          Remplacer de vieilles ouvertures est l'action la plus efficace pour bloquer les déperditions thermiques dans un logement de l'Isère (38). Notre plateforme gratuite vous met en relation avec des menuisiers qualifiés certifiés RGE proches de chez vous. En complétant notre formulaire, vous bénéficiez de garanties sérieuses :
+        </p>
+        <ul>
+          <li><strong>Entreprises Qualifiées RGE Isère :</strong> Tous nos installateurs partenaires possèdent la qualification <em>Reconnu Garant de l'Environnement</em> en cours de validité, obligatoire pour déduire les subventions nationales MaPrimeRénov' 2026 et primes CEE.</li>
+          <li><strong>Expertise climat de montagne :</strong> Les installateurs locaux maîtrisent les contraintes climatiques alpines (force des vents dans le Grésivaudan, gelées prolongées en cuvette de Grenoble, pression et neige en stations comme Villard-de-Lans ou Chamrousse) et sauront vous orienter vers les classements AEV requis et les vitrages dotés de valves d'équilibrage d'altitude.</li>
+          <li><strong>Service 100% Gratuit &amp; Sans Engagement :</strong> Vous comparez jusqu'à 3 offres détaillées de professionnels et restez totalement libre de choisir votre prestataire.</li>
+        </ul>
+
+        <h2 style="font-family: var(--font-heading); color: var(--primary); font-size: 22px; margin-top: 35px; margin-bottom: 15px;">Les 4 étapes de votre projet en Isère</h2>
+        <ol style="margin-left: 20px; display: flex; flex-direction: column; gap: 15px;">
+          <li>
+            <strong>1. Formulaire rapide :</strong> Vous spécifiez votre projet (matériaux, nombre de vitrages à rénover, code postal dans le 38) en moins de 2 minutes.
+          </li>
+          <li>
+            <strong>2. Analyse technique du dossier :</strong> Notre équipe technique étudie votre projet pour sélectionner les 3 artisans du secteur du Voironnais, de la CAPI, du Grésivaudan ou de la Métropole grenobloise les plus adaptés.
+          </li>
+          <li>
+            <strong>3. Visite technique sur site :</strong> Les artisans retenus réalisent une visite gratuite pour prendre les cotes de fabrication exactes au millimètre et vérifier si votre bâti nécessite une pose en rénovation ou une dépose totale.
+          </li>
+          <li>
+            <strong>4. Comparaison des propositions :</strong> Vous recevez des devis détaillés fourniture et pose, avec le chiffrage précis de la réduction de facture de chauffage et des subventions d'État déduites.
+          </li>
+        </ol>
+
+        <h2 style="font-family: var(--font-heading); color: var(--primary); font-size: 22px; margin-top: 35px; margin-bottom: 15px;">Comment bien comparer vos devis de menuiserie ?</h2>
+        <p>
+          Pour évaluer objectivement les propositions des entreprises de pose de fenêtres du 38, vérifiez attentivement ces critères essentiels :
+        </p>
+        <ul>
+          <li><strong>L'indice thermique Uw :</strong> Assurez-vous que le coefficient Uw (isolation de la fenêtre complète) est inférieur ou égal à 1.3 W/m².K (PVC/bois) ou 1.4 W/m².K (aluminium) pour valider vos aides d'État.</li>
+          <li><strong>Le type de pose :</strong> Exigez la spécification de dépose totale sur le devis (retrait complet de l'ancien bâti bois) pour éliminer les fuites d'air et ponts thermiques.</li>
+          <li><strong>La résistance à la pression (AEV) :</strong> En altitude ou dans les couloirs de vent, vérifiez que le classement AEV de perméabilité à l'air est noté au minimum A*3 ou A*4 pour éviter les sifflements d'air froid.</li>
+          <li><strong>Les garanties décennales :</strong> L'artisan RGE doit vous fournir son attestation d'assurance décennale à jour couvrant explicitement les travaux de menuiseries extérieures.</li>
+        </ul>
+      </div>
+
+      <div style="margin-top: 45px; padding: 30px; background: var(--card-bg); border-radius: var(--radius-md); border-left: 4px solid var(--secondary);">
+        <h3 style="font-family: var(--font-heading); color: var(--primary); margin-bottom: 15px;">📚 Ressources &amp; Guides utiles</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; font-size: 13.5px;">
+          <a href="/tarifs/" style="color: var(--text); text-decoration: none; padding: 10px 14px; background: rgba(30,64,175,0.04); border-radius: 8px; display: block;">&rarr; <strong>Tarifs Fenêtres 2026</strong> — Estimez vos coûts</a>
+          <a href="/simulateur-economies/" style="color: var(--text); text-decoration: none; padding: 10px 14px; background: rgba(30,64,175,0.04); border-radius: 8px; display: block;">&rarr; <strong>Simulateur de Gains</strong> — Calculer son ROI</a>
+          <a href="/guide-triple-vitrage/" style="color: var(--text); text-decoration: none; padding: 10px 14px; background: rgba(30,64,175,0.04); border-radius: 8px; display: block;">&rarr; <strong>Dossier Triple Vitrage</strong> — Spécificités Alpes</a>
+          <a href="/guides/prix-des-fenetres-en-isere-2026/" style="color: var(--text); text-decoration: none; padding: 10px 14px; background: rgba(30,64,175,0.04); border-radius: 8px; display: block;">&rarr; <strong>Dossier Budget 38</strong> — Prix par matériau</a>
+          <a href="/guides/maprimerenov-zone-h1c-aides-isere/" style="color: var(--text); text-decoration: none; padding: 10px 14px; background: rgba(30,64,175,0.04); border-radius: 8px; display: block;">&rarr; <strong>Aides Zone H1c</strong> — Plafonds de subvention</a>
+          <a href="/guides/chalet-altitude-fenetres-montagne/" style="color: var(--text); text-decoration: none; padding: 10px 14px; background: rgba(30,64,175,0.04); border-radius: 8px; display: block;">&rarr; <strong>Menuiseries de Montagne</strong> — Équilibrage pression</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</Layout>

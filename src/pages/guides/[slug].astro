@@ -1,0 +1,168 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import SchemaMarkup from '../../components/SchemaMarkup.astro';
+
+export async function getStaticPaths() {
+  const guides = await getCollection('guides');
+  return guides.map(guide => ({
+    params: { slug: guide.id },
+    props: { guide },
+  }));
+}
+
+const { guide } = Astro.props;
+const { Content } = await render(guide);
+
+const title = `${guide.data.title} | Guide Fenêtre Isère`;
+const description = guide.data.description;
+
+function formatDate(date: Date) {
+  const options: Intl.DateTimeFormatOptions = { year: 'numeric', month: 'long', day: 'numeric' };
+  return new Date(date).toLocaleDateString('fr-FR', options);
+}
+
+// Generate article schema breadcrumbs
+const breadcrumbs = [
+  { label: "Accueil", href: "/" },
+  { label: "Guides & Dossiers Rénovation", href: "/guides/" },
+  { label: guide.data.title }
+];
+---
+
+<Layout title={title} description={description}>
+  <SchemaMarkup
+    slot="head"
+    pageUrl={Astro.url.href}
+    pageTitle={title}
+    pageDescription={description}
+    breadcrumbItems={[
+      { label: "Accueil", href: "/" },
+      { label: "Guides", href: "/guides/" },
+      { label: guide.data.title }
+    ]}
+  />
+
+  <Breadcrumb items={breadcrumbs} />
+
+  <section class="static-page-section" style="background-color: var(--bg); padding: 40px 0;">
+    <div class="container">
+      <div class="two-column-layout">
+        
+        <!-- Main Content (Article) -->
+        <article class="static-main-content" style="background: white; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 35px 30px; box-shadow: var(--shadow-sm);">
+          
+          <header style="margin-bottom: 30px; border-bottom: 1px solid var(--primary-light); padding-bottom: 25px;">
+            <h1 style="font-family: var(--font-heading); font-size: 32px; font-weight: 850; color: var(--primary); line-height: 1.25; margin-bottom: 15px;">
+              {guide.data.title}
+            </h1>
+            
+            <div style="display: flex; flex-wrap: wrap; gap: 15px; align-items: center; font-size: 13.5px; color: var(--text-muted);">
+              <span>🗓️ Publié le : <strong>{formatDate(guide.data.pubDate)}</strong></span>
+              <span>👤 Auteur : <strong>{guide.data.author}</strong></span>
+              <span style="background-color: var(--primary-light); color: var(--primary); padding: 2px 8px; border-radius: 20px; font-size: 11.5px; font-weight: 700;">Expert Thermique 38</span>
+            </div>
+          </header>
+
+          {guide.data.image && (
+            <div style="margin-bottom: 35px; border-radius: var(--radius-md); overflow: hidden; max-height: 420px; border: 1px solid var(--border-color);">
+              <img 
+                src={guide.data.image} 
+                alt={guide.data.imageAlt} 
+                style="width: 100%; height: auto; display: block; object-fit: cover;"
+              />
+            </div>
+          )}
+
+          <!-- Markdown Content Rendered -->
+          <div class="rich-text-content" style="font-size: 16px; line-height: 1.75; color: var(--text);">
+            <Content />
+          </div>
+
+          <footer style="margin-top: 40px; padding-top: 25px; border-top: 1px solid var(--border-color); font-size: 13.5px; color: var(--text-muted); font-style: italic;">
+            <p>Ce dossier technique a été rédigé par un ingénieur thermicien conseil en Isère pour guider les propriétaires du 38 dans leurs projets de rénovation de vitrage conformes aux exigences d'altitude et à la réglementation environnementale.</p>
+          </footer>
+
+        </article>
+
+        <!-- Sidebar Section -->
+        <aside class="static-sidebar">
+          <div class="sidebar-widget bg-teal-gradient">
+            <h3 style="font-family: var(--font-heading); font-weight: 800; font-size: 20px; color: white; margin-bottom: 12px;">Des travaux de fenêtres dans le 38 ?</h3>
+            <p style="font-size: 13.5px; line-height: 1.5; color: rgba(255,255,255,0.9); margin-bottom: 20px;">
+              Comparez les propositions de 3 menuisiers certifiés RGE intervenant dans votre secteur de l'Isère.
+            </p>
+            <a href="/devis/" class="sidebar-cta-gold" style="display: block; text-align: center; text-decoration: none; padding: 12px; font-weight: 800; font-size: 14px;">Demander mes Devis Gratuits</a>
+          </div>
+
+          <div class="sidebar-widget">
+            <h3 style="font-family: var(--font-heading); font-weight: 800; font-size: 18px; color: var(--primary); margin-bottom: 15px;">Autres dossiers experts</h3>
+            <ul style="list-style: none; display: flex; flex-direction: column; gap: 12px; padding: 0; font-size: 13.5px;">
+              <li><a href="/tarifs/" style="color: var(--text); text-decoration: none; font-weight: 500;">&rarr; Guide des Tarifs 2026</a></li>
+              <li><a href="/guide-triple-vitrage/" style="color: var(--text); text-decoration: none; font-weight: 500;">&rarr; Dossier technique Triple Vitrage</a></li>
+              <li><a href="/simulateur-economies/" style="color: var(--text); text-decoration: none; font-weight: 500;">&rarr; Calculateur de gains chauffage</a></li>
+              <li><a href="/communes/" style="color: var(--text); text-decoration: none; font-weight: 500;">&rarr; Trouver son artisan par commune</a></li>
+            </ul>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+
+  <style is:global>
+    /* Styling for rendered markdown content in guides */
+    .rich-text-content h2 {
+      font-family: var(--font-heading);
+      color: var(--primary);
+      font-size: 24px;
+      font-weight: 800;
+      margin: 35px 0 15px;
+      line-height: 1.3;
+    }
+    .rich-text-content h3 {
+      font-family: var(--font-heading);
+      color: var(--primary);
+      font-size: 20px;
+      font-weight: 750;
+      margin: 25px 0 10px;
+    }
+    .rich-text-content p {
+      margin-bottom: 20px;
+    }
+    .rich-text-content ul, .rich-text-content ol {
+      margin-bottom: 25px;
+      padding-left: 20px;
+    }
+    .rich-text-content li {
+      margin-bottom: 8px;
+    }
+    .rich-text-content blockquote {
+      border-left: 4px solid var(--secondary);
+      background-color: var(--primary-light);
+      padding: 15px 20px;
+      margin: 20px 0;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    }
+    .rich-text-content table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 25px 0;
+      font-size: 14.5px;
+    }
+    .rich-text-content th, .rich-text-content td {
+      border: 1px solid var(--border-color);
+      padding: 12px 15px;
+      text-align: left;
+    }
+    .rich-text-content th {
+      background-color: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .rich-text-content tr:nth-child(even) {
+      background-color: #fcfcfc;
+    }
+  </style>
+</Layout>

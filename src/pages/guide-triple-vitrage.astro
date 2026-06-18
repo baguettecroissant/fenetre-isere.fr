@@ -1,0 +1,163 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import SchemaMarkup from '../components/SchemaMarkup.astro';
+import config from '../data/config.json';
+
+const title = `Guide complet du Triple Vitrage en Isère (38) | Performance & Rentabilité`;
+const description = `Découvrez pourquoi le triple vitrage est indispensable en Isère : hivers alpins, technologie argon/krypton, équilibrage d'altitude et aides 2026.`;
+---
+
+<Layout title={title} description={description}>
+  <SchemaMarkup
+    slot="head"
+    pageUrl={Astro.url.href}
+    pageTitle={title}
+    pageDescription={description}
+    breadcrumbItems={[
+      { label: "Accueil", href: "/" },
+      { label: "Guide Triple Vitrage" }
+    ]}
+  />
+
+  <Breadcrumb items={[
+    { label: "Accueil", href: "/" },
+    { label: "Guide Triple Vitrage Isère", href: "/guide-triple-vitrage/" }
+  ]} />
+
+  <section class="static-page-section" style="background-color: var(--bg);">
+    <div class="container">
+      <div class="two-column-layout">
+        
+        <!-- Main Content -->
+        <div class="static-main-content">
+          <h1>Guide Complet du Triple Vitrage en Isère</h1>
+          
+          <p>
+            L'Isère (38) fait face à des hivers rigoureux caractérisés par des gels prolongés, du vent du nord et de lourdes charges de neige en montagne (Vercors, Chartreuse, Belledonne). Dans notre département de la zone climatique H1c, l'isolation thermique n'est pas un confort, c'est une exigence d'ingénierie. Si le double vitrage renforcé convient aux plaines, le **triple vitrage** s'impose comme la solution de référence pour éliminer les déperditions d'énergie extrêmes. Découvrez les caractéristiques techniques indispensables pour équiper votre foyer.
+          </p>
+
+          <h2>1. Anatomie technique d'un triple vitrage isolant</h2>
+          <p>
+            Un triple vitrage est constitué de trois plaques de verre de haute qualité séparées par deux intercalaires étanches, créant deux chambres étanches d'isolation thermique. 
+          </p>
+          <ul>
+            <li><strong>Le coefficient de transmission Ug :</strong> C'est la mesure de l'isolation du vitrage seul. Un triple vitrage Alpin affiche un coefficient **Ug de 0.5 à 0.6 W/m².K**, contre 1.1 W/m².K pour le double vitrage classique. Plus ce coefficient est bas, plus la résistance thermique est grande.</li>
+            <li><strong>Le gaz isolant (Argon &amp; Krypton) :</strong> Les espaces entre les verres sont remplis de gaz rares plus lourds et stables que l'air. L'Argon est le standard industriel. Le **Krypton**, plus rare et performant, est privilégié sur les profilés fins de moyenne montagne car il isole mieux avec un espace réduit (10mm d'épaisseur).</li>
+            <li><strong>L'intercalaire Warm Edge (Swisspacer) :</strong> Les intercalaires traditionnels en aluminium créent un pont thermique froid autour du vitrage. Le Swisspacer (composite de synthèse) garantit que les bords de la fenêtre restent tièdes, éliminant les fuites caloriques périphériques et limitant la condensation intérieure.</li>
+          </ul>
+
+          <h2>2. L'impératif de l'équilibrage altimétrique en altitude</h2>
+          <p>
+            Si vous habitez au-dessus de 500m (coteaux du Grésivaudan, collines voironnaises) ou en station (Villard-de-Lans, Chamrousse), la pression de l'air y est plus basse qu'en plaine.
+          </p>
+          <p>
+            Un vitrage scellé en usine au niveau de la mer a tendance à **se bomber** vers l'extérieur sous l'effet de la pression du gaz interne qui pousse sur les verres. Ce phénomène entraîne une fatigue prématurée des joints de scellement (apparition de buée) et, lors de chocs thermiques sous gel, un risque d'explosion du verre.
+          </p>
+          <blockquote>
+            <p><strong>La solution alpine :</strong> Exigez l'intégration de **valves d'équilibrage altimétrique** (petits tubes capillaires en acier inox) ou d'une fabrication en chambre de pression ajustée à l'altitude exacte du chantier pour garantir la planéité parfaite du vitrage.</p>
+          </blockquote>
+
+          <h2>3. Les certifications techniques et le label Passivhaus</h2>
+          <p>
+            Pour garantir un confort thermique extrême dans l'Isère, soyez attentif aux certifications suivantes lors de la comparaison de vos devis :
+          </p>
+          <ul>
+            <li><strong>La certification CEKAL :</strong> Elle atteste de la qualité de fabrication et de la longévité de l'étanchéité des double et triple vitrages (garantie décennale d'absence de buée interne).</li>
+            <li><strong>Le label Passivhaus :</strong> Attribué aux fenêtres complètes (Uw &le; 0.8 W/m².K) qui respectent les critères rigoureux des constructions passives à très faible consommation d'énergie. C'est l'assurance d'un confort absolu face au gel montagnard.</li>
+            <li><strong>Le classement AEV :</strong> Pour résister aux coups de vents alpins, optez pour des châssis de perméabilité à l'air de classe maximale **A*4** et de résistance au vent **V*C3** minimum.</li>
+          </ul>
+
+          <h2>Tableau comparatif : Double Vitrage VIR vs Triple Vitrage</h2>
+          <div class="table-scroll-wrapper" style="border: 1px solid var(--border-color); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); margin: 25px 0;">
+            <table class="data-table" style="width: 100%; margin: 0;">
+              <thead>
+                <tr>
+                  <th>Caractéristique</th>
+                  <th>Double Vitrage Standard (VIR)</th>
+                  <th>Triple Vitrage Alpin (Passivhaus)</th>
+                  <th>Impact Thermique Réel</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="font-weight: 600;">Coefficient Ug (verre)</td>
+                  <td>1.1 W/m².K</td>
+                  <td style="font-weight: 700; color: var(--primary);">0.5 W/m².K</td>
+                  <td>Isolation du vitrage doublée (+100%)</td>
+                </tr>
+                <tr>
+                  <td style="font-weight: 600;">Coefficient Uw (fenêtre)</td>
+                  <td>1.2 - 1.3 W/m².K</td>
+                  <td style="font-weight: 700; color: var(--primary);">0.8 W/m².K</td>
+                  <td>Réduction de 40% des fuites du châssis</td>
+                </tr>
+                <tr>
+                  <td style="font-weight: 600;">Température de paroi interne *</td>
+                  <td>~ 14.5 °C</td>
+                  <td style="font-weight: 700; color: var(--secondary);">~ 18.2 °C</td>
+                  <td>Zéro sensation de froid à proximité</td>
+                </tr>
+                <tr>
+                  <td style="font-weight: 600;">Transmission lumineuse (Tl)</td>
+                  <td>78%</td>
+                  <td>70%</td>
+                  <td>Baisse mineure (10%), imperceptible</td>
+                </tr>
+                <tr>
+                  <td style="font-weight: 600;">Facteur Solaire (Sw)</td>
+                  <td>0.60</td>
+                  <td>0.50</td>
+                  <td>Limite la surchauffe en été</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="font-size: 12px; color: var(--text-muted); text-align: center; margin-top: -10px;">
+            * Température de la face intérieure du verre mesurée par -10°C extérieur et 20°C intérieur.
+          </p>
+
+          <h2>4. Coût, surcoût et calcul de rentabilité</h2>
+          <p>
+            Le surcoût de fabrication du triple vitrage par rapport au double vitrage s'établit entre **150 € et 250 € TTC par menuiserie**. Compte tenu du fait que la pose et la dépose représentent une part importante du devis global (identique pour les deux types de verres), le surcoût final sur votre projet ne sera que de **8% à 12%**.
+          </p>
+          <p>
+            Dans les communes de l'Isère, ce surcoût est rentabilisé en moins de **5 à 7 ans** uniquement par le gain de consommation de chauffage. De plus, les subventions MaPrimeRénov' 2026 de la zone H1c et les certificats d'économies d'énergie (CEE) financent en partie ces travaux thermiques.
+          </p>
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="static-sidebar">
+          <div class="sidebar-widget bg-teal-gradient">
+            <h3>Calculer mes aides</h3>
+            <p>
+              Estimez le montant de vos subventions thermiques ANAH 2026 pour la pose de vos triples vitrages en Isère.
+            </p>
+            <a href="/devis/" class="sidebar-cta-gold">Simuler mes aides</a>
+          </div>
+
+          <div class="sidebar-widget" style="border-left: 4px solid var(--secondary);">
+            <h3>Menu Technique</h3>
+            <ul style="list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 13.5px;">
+              <li><a href="/tarifs/">&rarr; Tarifs Fenêtres 2026</a></li>
+              <li><a href="/devis/">&rarr; Demande de Devis RGE</a></li>
+              <li><a href="/simulateur-economies/">&rarr; Outil Économies Chauffage</a></li>
+              <li><a href="/guides/prix-des-fenetres-en-isere-2026/">&rarr; Grille Budgets Isère</a></li>
+              <li><a href="/guides/rentabilite-triple-vitrage-alpes/">&rarr; ROI du Triple Vitrage</a></li>
+              <li><a href="/guides/chalet-altitude-fenetres-montagne/">&rarr; Menuiseries de Montagne</a></li>
+              <li><a href="/communes/">&rarr; Artisans par Ville (38)</a></li>
+            </ul>
+          </div>
+
+          <div class="sidebar-widget" style="border-left: 4px solid var(--secondary);">
+            <h3>Le Conseil de l'Ingénieur</h3>
+            <p style="font-size: 13px; line-height: 1.45; margin: 0 0 10px;">
+              Pour les résidences secondaires de montagne ou logements à hivers rigoureux, n'oubliez pas d'isoler également vos coffres de volets roulants. Remplacer ses fenêtres par du triple vitrage en conservant des coffres de volets anciens non isolés crée des entrées d'air glaciales qui ruinent vos efforts thermiques.
+            </p>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,407 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import SchemaMarkup from '../components/SchemaMarkup.astro';
+import config from '../data/config.json';
+import communes from '../data/communes.json';
+import { getCollection } from 'astro:content';
+
+const title = `Fenêtres Haute Performance Isère (38) — Devis Gratuits Artisans RGE`;
+const description = `Installation et remplacement de fenêtres double et triple vitrage en Isère (38). Comparez 3 devis gratuits de menuisiers RGE. Simulateur d'aides 2026.`;
+
+// Top communes for SEO linking (Grenoble, Échirolles, Saint-Martin-d'Hères, Vienne, Bourgoin, Voiron, etc.)
+const popularCommunes = communes.filter(c => c.population > 10000).slice(0, 15);
+
+// Fetch guides
+let recentGuides = [];
+try {
+  const guides = await getCollection('guides');
+  recentGuides = guides.slice(0, 3);
+} catch (e) {
+  console.log("No guides collection found yet", e);
+}
+---
+
+<Layout title={title} description={description}>
+  <SchemaMarkup
+    slot="head"
+    pageUrl={Astro.url.href}
+    pageTitle={title}
+    pageDescription={description}
+  />
+
+  <!-- Hero Section with lead form -->
+  <Hero />
+
+  <!-- Intro & Key Values Section -->
+  <section style="padding: 70px 0; background-color: var(--card-bg);">
+    <div class="container">
+      <div style="text-align: center; max-width: 800px; margin: 0 auto 50px;">
+        <h2 style="font-family: var(--font-heading); font-size: 34px; font-weight: 850; color: var(--primary); margin-bottom: 15px;">
+          Pourquoi installer des fenêtres haute performance en Isère (38) ?
+        </h2>
+        <p style="font-size: 16.5px; color: var(--text-muted); line-height: 1.6;">
+          L'Isère conjugue hivers rigoureux et climats de cuvette ou d'altitude. Rénover vos vitrages à Grenoble, Vienne, Bourgoin-Jallieu ou Voiron permet d'éliminer la sensation de paroi froide, de bloquer les infiltrations des vents alpins et de réduire drastiquement vos dépenses énergétiques dans la zone climatique H1c.
+        </p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+        <div style="background: var(--bg); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 30px; box-shadow: var(--shadow-md); transition: var(--transition);">
+          <span style="font-size: 36px; display: block; margin-bottom: 15px;">❄️</span>
+          <h3 style="font-family: var(--font-heading); font-size: 19px; font-weight: 800; color: var(--primary); margin-bottom: 10px;">Résistance Froid Extrême</h3>
+          <p style="font-size: 14.5px; color: var(--text-muted); line-height: 1.5;">
+            Le triple vitrage à faible émissivité avec gaz argon/krypton élimine la condensation et maintient la paroi vitrée intérieure chaude, même par -15°C extérieur.
+          </p>
+        </div>
+
+        <div style="background: var(--bg); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 30px; box-shadow: var(--shadow-md); transition: var(--transition);">
+          <span style="font-size: 36px; display: block; margin-bottom: 15px;">🧮</span>
+          <h3 style="font-family: var(--font-heading); font-size: 19px; font-weight: 800; color: var(--primary); margin-bottom: 10px;">Économies d'Énergie Directes</h3>
+          <p style="font-size: 14.5px; color: var(--text-muted); line-height: 1.5;">
+            Jusqu'à 60% de pertes thermiques en moins par rapport à un double vitrage de première génération, réduisant vos factures de fioul, électricité ou gaz.
+          </p>
+        </div>
+
+        <div style="background: var(--bg); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 30px; box-shadow: var(--shadow-md); transition: var(--transition);">
+          <span style="font-size: 36px; display: block; margin-bottom: 15px;">🏔️</span>
+          <h3 style="font-family: var(--font-heading); font-size: 19px; font-weight: 800; color: var(--primary); margin-bottom: 10px;">Adaptabilité Altimétrique</h3>
+          <p style="font-size: 14.5px; color: var(--text-muted); line-height: 1.5;">
+            Intégration de valves d'équilibrage de pression pour vos vitrages posés en altitude afin de prévenir tout risque de déformation mécanique.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Modules (Simulator & Altitude Recommendation) -->
+  <section style="padding: 70px 0; background-color: var(--bg); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+    <div class="container">
+      <div style="text-align: center; max-width: 800px; margin: 0 auto 50px;">
+        <h2 style="font-family: var(--font-heading); font-size: 34px; font-weight: 850; color: var(--primary); margin-bottom: 15px;">
+          Simulateurs Thermiques &amp; Conseils Glace Isère
+        </h2>
+        <p style="font-size: 16.5px; color: var(--text-muted); line-height: 1.6;">
+          Calculez vos gains thermiques annuels et découvrez si votre commune requiert du double ou triple vitrage.
+        </p>
+      </div>
+
+      <div class="two-column-layout">
+        <!-- Simulateur de ROI Chauffage -->
+        <div style="background: var(--card-bg); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 30px; box-shadow: var(--shadow-md);">
+          <h3 style="font-family: var(--font-heading); font-size: 21px; font-weight: 800; color: var(--primary); margin-bottom: 15px; display: flex; align-items: center; gap: 8px;">
+            <span>🧮</span> 1. ROI &amp; Économies Chauffage
+          </h3>
+          <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 20px;">
+            Estimez le gain financier annuel sur votre facture de chauffage selon votre type d'énergie et vos vitrages.
+          </p>
+
+          <div class="form-group">
+            <label for="sim_heating">Énergie de chauffage principale</label>
+            <select id="sim_heating" class="form-control">
+              <option value="electric">Électricité (radiateurs standard)</option>
+              <option value="oil">Fioul domestique (chaudière)</option>
+              <option value="gas">Gaz naturel / condensation</option>
+              <option value="wood">Bois / Granulés (poêle)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="sim_current">Glazing actuel</label>
+            <select id="sim_current" class="form-control">
+              <option value="simple">Simple vitrage (aucune isolation)</option>
+              <option value="double-old">Double vitrage ancien (avant 2005)</option>
+              <option value="double-std">Double vitrage standard récent</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="sim_target">Nouveau vitrage envisagé</label>
+            <select id="sim_target" class="form-control">
+              <option value="double-high">Double vitrage renforcé (VIR Uw 1.2)</option>
+              <option value="triple">Triple vitrage haute performance (Uw 0.8)</option>
+            </select>
+          </div>
+
+          <div id="sim_result" style="background: var(--primary-light); border: 1.5px solid var(--primary); border-radius: var(--radius-sm); padding: 18px; margin-top: 20px; text-align: center;">
+            <div style="font-size: 13px; color: var(--primary); text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px;">Économie estimée</div>
+            <div id="sim_gain_eco" style="font-size: 28px; font-weight: 900; color: var(--secondary); margin: 5px 0;">450 € / an</div>
+            <p id="sim_gain_roi" style="font-size: 13.5px; color: var(--text); margin: 0; font-weight: 500;">Retour sur investissement : <strong>~ 9 ans</strong></p>
+          </div>
+        </div>
+
+        <!-- Recommandation Glace selon l'Altitude -->
+        <div style="background: var(--card-bg); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 30px; box-shadow: var(--shadow-md); display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <h3 style="font-family: var(--font-heading); font-size: 21px; font-weight: 800; color: var(--primary); margin-bottom: 15px; display: flex; align-items: center; gap: 8px;">
+              <span>🏔️</span> 2. Indice Altitude &amp; Vitrage
+            </h3>
+            <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 20px;">
+              Déterminez le type de vitrage idéal selon l'élévation géographique de votre habitation dans le 38.
+            </p>
+
+            <div class="form-group">
+              <label for="filter_altitude">Altitude de votre habitation</label>
+              <select id="filter_altitude" class="form-control">
+                <option value="plaine">Plaine / Cuvette (Moins de 400m - Grenoble, Vienne, Bourgoin)</option>
+                <option value="collines">Piémont / Collines (400m à 800m - Voiron, Grésivaudan coteaux)</option>
+                <option value="montagne">Montagne / Stations (Plus de 800m - Villard-de-Lans, Chamrousse)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="filter_orientation">Exposition de la façade principale</label>
+              <select id="filter_orientation" class="form-control">
+                <option value="sud">Sud / Ouest (Rayonnement maximal)</option>
+                <option value="nord">Nord / Est (Faiblement ensoleillé)</option>
+              </select>
+            </div>
+
+            <div id="filter_result" style="background: #FFFBEB; border: 1.5px solid var(--secondary); border-radius: var(--radius-sm); padding: 18px; margin-top: 20px;">
+              <div style="font-size: 12.5px; color: #78350F; text-transform: uppercase; font-weight: 700; text-align: center;">Vitrage Préconisé</div>
+              <div id="filter_recom" style="font-size: 21px; font-weight: 900; color: var(--primary); text-align: center; margin: 5px 0;">Double Vitrage VIR</div>
+              <p id="filter_reason" style="font-size: 13px; color: var(--text); margin: 0; line-height: 1.4; text-align: center;">Idéal pour capter les apports solaires gratuits tout en assurant une isolation optimale.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Table Section -->
+  <section style="padding: 70px 0; background-color: var(--card-bg);">
+    <div class="container" style="max-width: 900px;">
+      <div style="text-align: center; margin-bottom: 40px;">
+        <h2 style="font-family: var(--font-heading); font-size: 30px; font-weight: 850; color: var(--primary); margin-bottom: 15px;">
+          Tarifs Moyens Pose Fenêtres en Isère (2026)
+        </h2>
+        <p style="font-size: 16px; color: var(--text-muted); max-width: 700px; margin: 0 auto;">
+          Grille tarifaire indicative observée chez nos menuisiers RGE partenaires du 38. Prix TTC fourniture et pose incluses.
+        </p>
+      </div>
+
+      <div class="table-scroll-wrapper" style="border: 1px solid var(--border-color); border-radius: var(--radius-md); box-shadow: var(--shadow-sm);">
+        <table class="data-table" style="width: 100%; margin: 0;">
+          <thead>
+            <tr>
+              <th style="padding: 15px 20px;">Type de Fenêtre</th>
+              <th style="padding: 15px 20px;">Spécifications / Performance</th>
+              <th style="padding: 15px 20px; text-align: right;">Tarif Posé TTC</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="padding: 15px 20px; font-weight: 600;">Fenêtre PVC double vitrage</td>
+              <td style="padding: 15px 20px; color: var(--text-muted);">Standard blanc, Uw 1.3, argon</td>
+              <td style="padding: 15px 20px; text-align: right; font-weight: 700; color: var(--primary); font-family: var(--font-mono);">480 - 900 €</td>
+            </tr>
+            <tr>
+              <td style="padding: 15px 20px; font-weight: 600;">Fenêtre PVC triple vitrage</td>
+              <td style="padding: 15px 20px; color: var(--text-muted);">Performance Uw 0.8, gaz argon/krypton</td>
+              <td style="padding: 15px 20px; text-align: right; font-weight: 700; color: var(--primary); font-family: var(--font-mono);">650 - 1 200 €</td>
+            </tr>
+            <tr>
+              <td style="padding: 15px 20px; font-weight: 600;">Fenêtre alu triple vitrage</td>
+              <td style="padding: 15px 20px; color: var(--text-muted);">Rupture pont thermique, Uw 0.9</td>
+              <td style="padding: 15px 20px; text-align: right; font-weight: 700; color: var(--primary); font-family: var(--font-mono);">900 - 1 800 €</td>
+            </tr>
+            <tr>
+              <td style="padding: 15px 20px; font-weight: 600;">Fenêtre bois triple vitrage</td>
+              <td style="padding: 15px 20px; color: var(--text-muted);">Mélèze ou chêne, Uw 0.9, isolant max</td>
+              <td style="padding: 15px 20px; text-align: right; font-weight: 700; color: var(--primary); font-family: var(--font-mono);">800 - 1 600 €</td>
+            </tr>
+            <tr>
+              <td style="padding: 15px 20px; font-weight: 600;">Fenêtre mixte bois-alu triple</td>
+              <td style="padding: 15px 20px; color: var(--text-muted);">Intérieur bois, capotage alu externe</td>
+              <td style="padding: 15px 20px; text-align: right; font-weight: 700; color: var(--primary); font-family: var(--font-mono);">1 100 - 2 200 €</td>
+            </tr>
+            <tr>
+              <td style="padding: 15px 20px; font-weight: 600;">Baie vitrée alu double vitrage</td>
+              <td style="padding: 15px 20px; color: var(--text-muted);">Coulissant 2 vantaux, Uw 1.4</td>
+              <td style="padding: 15px 20px; text-align: right; font-weight: 700; color: var(--primary); font-family: var(--font-mono);">1 700 - 3 200 €</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size: 12px; color: var(--text-muted); margin-top: 15px; text-align: center;">
+        * Estimations moyennes comprenant la fourniture, la pose par un artisan RGE et le déplacement en Isère.
+      </p>
+      <div style="text-align: center; margin-top: 30px;">
+        <a href="/tarifs/" class="contact-btn" style="text-decoration: none; display: inline-block;">
+          🧮 Consulter notre guide tarifaire détaillé
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Guides & Articles Section -->
+  {recentGuides.length > 0 && (
+    <section style="padding: 70px 0; background-color: var(--bg); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+      <div class="container">
+        <div style="text-align: center; max-width: 800px; margin: 0 auto 50px;">
+          <h2 style="font-family: var(--font-heading); font-size: 30px; font-weight: 850; color: var(--primary); margin-bottom: 15px;">
+            Dossiers Experts &amp; Rénovation Thermique Isère
+          </h2>
+          <p style="font-size: 16.5px; color: var(--text-muted); line-height: 1.6;">
+            Découvrez nos articles techniques rédigés pour vous guider dans vos choix de vitrages, certifications RGE et subventions.
+          </p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+          {recentGuides.map((guide) => (
+            <article style="background: var(--card-bg); border: 1px solid var(--border-color); border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; justify-content: space-between; transition: var(--transition);">
+              <div style="padding: 24px;">
+                <span style="font-size: 12px; font-weight: bold; color: var(--secondary); text-transform: uppercase; letter-spacing: 0.5px;">Dossier Isère (38)</span>
+                <h3 style="font-family: var(--font-heading); font-size: 19px; font-weight: 800; color: var(--primary); margin: 8px 0 12px; line-height: 1.3;">
+                  {guide.data.title}
+                </h3>
+                <p style="font-size: 14px; color: var(--text-muted); line-height: 1.5; margin-bottom: 15px;">
+                  {guide.data.description}
+                </p>
+              </div>
+              <div style="padding: 18px 24px; border-top: 1px solid var(--primary-light); background: #fafafa; display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-size: 13px; color: var(--text-muted);">Par {guide.data.author.split(',')[0]}</span>
+                <a href={`/guides/${guide.id}/`} style="font-weight: 700; font-size: 13.5px; color: var(--accent); text-decoration: none;">Lire le guide &rarr;</a>
+              </div>
+            </article>
+          ))}
+        </div>
+        <div style="text-align: center; margin-top: 40px;">
+          <a href="/guides/" style="font-weight: 700; font-size: 15.5px; color: var(--primary); text-decoration: none;">
+            ⚡ Découvrir tous nos guides &rarr;
+          </a>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- pSEO Communes Link Hub -->
+  <section style="padding: 70px 0; background-color: var(--card-bg);">
+    <div class="container">
+      <div style="text-align: center; max-width: 800px; margin: 0 auto 40px;">
+        <h2 style="font-family: var(--font-heading); font-size: 30px; font-weight: 850; color: var(--primary); margin-bottom: 15px;">
+          📍 Installation de fenêtres dans les principales communes d'Isère
+        </h2>
+        <p style="font-size: 16.5px; color: var(--text-muted); line-height: 1.6;">
+          Nos menuisiers partenaires interviennent sur l'ensemble du département du 38. Sélectionnez votre commune pour calculer vos subventions thermiques et obtenir vos devis personnalisés :
+        </p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 15px; margin-bottom: 40px;">
+        {popularCommunes.map((c) => (
+          <div style="border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 18px; background: var(--bg); transition: var(--transition); box-shadow: var(--shadow-sm);">
+            <a href={`/fenetre-performance-${c.slug}/`} style="font-weight: 700; font-size: 15px; color: var(--primary); display: flex; justify-content: space-between; text-decoration: none;">
+              <span>{c.nom}</span>
+              <span>&rarr;</span>
+            </a>
+            <div style="display: flex; gap: 8px; margin-top: 10px; font-size: 11.5px;">
+              <a href={`/triple-vitrage-${c.slug}/`} style="color: var(--text-muted); text-decoration: none;" title={`Triple Vitrage ${c.nom}`}>❄️ Triple Vitrage</a> ·
+              <a href={`/specialiste-fenetre-${c.slug}/`} style="color: var(--text-muted); text-decoration: none;" title={`Menuisier RGE ${c.nom}`}>🛡️ Artisan RGE</a>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div style="text-align: center;">
+        <a href="/communes/" style="font-weight: 700; font-size: 16px; color: var(--secondary); text-decoration: none; border-bottom: 2.5px solid var(--secondary); padding-bottom: 4px;">
+          📍 Consulter la liste complète des {communes.length} communes desservies &rarr;
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script is:inline>
+  // Chauffage ROI Simulator Script
+  const calculateROI = () => {
+    const heating = document.getElementById('sim_heating').value;
+    const current = document.getElementById('sim_current').value;
+    const target = document.getElementById('sim_target').value;
+
+    let baseSavings = 250;
+    let baseCost = 6300; // Average net cost after aides
+
+    if (heating === 'electric') {
+      baseSavings = 480;
+    } else if (heating === 'oil') {
+      baseSavings = 360;
+    } else if (heating === 'gas') {
+      baseSavings = 280;
+    } else {
+      baseSavings = 200;
+    }
+
+    if (current === 'simple') {
+      baseSavings *= 1.8;
+    } else if (current === 'double-old') {
+      baseSavings *= 1.2;
+    } else {
+      baseSavings *= 0.6;
+    }
+
+    if (target === 'triple') {
+      baseSavings *= 1.35;
+      baseCost += 1200; // Triple glazing premium
+    }
+
+    const savingsVal = Math.round(baseSavings);
+    const roiVal = (baseCost / savingsVal).toFixed(1);
+
+    document.getElementById('sim_gain_eco').textContent = `${savingsVal} € / an`;
+    document.getElementById('sim_gain_roi').innerHTML = `Retour sur investissement net : <strong>~ ${roiVal} ans</strong>`;
+  };
+
+  // Altitude Glazing Recommender
+  const calculateAltitudeRecom = () => {
+    const altitude = document.getElementById('filter_altitude').value;
+    const orientation = document.getElementById('filter_orientation').value;
+
+    let recom = "Double Vitrage VIR";
+    let reason = "Idéal pour capter les apports solaires gratuits tout en assurant une isolation optimale.";
+
+    if (altitude === 'montagne') {
+      recom = "Triple Vitrage Alpin";
+      reason = "Froid extrême et enneigement long. Valve d'équilibrage de pression requise.";
+    } else if (altitude === 'collines') {
+      if (orientation === 'nord') {
+        recom = "Triple Vitrage Alpin";
+        reason = "Conseillé pour les façades peu ensoleillées soumises à de forts gels matinaux.";
+      } else {
+        recom = "Double Vitrage VIR";
+        reason = "Suffisant pour les façades Sud afin de conserver des apports caloriques solaires.";
+      }
+    } else { // Plaine
+      if (orientation === 'nord') {
+        recom = "Double Vitrage VIR + Acoustic";
+        reason = "Idéal pour limiter la déperdition nord tout en assurant un confort de cuvette.";
+      } else {
+        recom = "Double Vitrage VIR standard";
+        reason = "Le meilleur compromis Uw / Sw pour les plaines de l'Isère.";
+      }
+    }
+
+    document.getElementById('filter_recom').textContent = recom;
+    document.getElementById('filter_reason').textContent = reason;
+  };
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const simHeating = document.getElementById('sim_heating');
+    const simCurrent = document.getElementById('sim_current');
+    const simTarget = document.getElementById('sim_target');
+
+    if (simHeating && simCurrent && simTarget) {
+      simHeating.addEventListener('change', calculateROI);
+      simCurrent.addEventListener('change', calculateROI);
+      simTarget.addEventListener('change', calculateROI);
+      calculateROI();
+    }
+
+    const filterAltitude = document.getElementById('filter_altitude');
+    const filterOrientation = document.getElementById('filter_orientation');
+
+    if (filterAltitude && filterOrientation) {
+      filterAltitude.addEventListener('change', calculateAltitudeRecom);
+      filterOrientation.addEventListener('change', calculateAltitudeRecom);
+      calculateAltitudeRecom();
+    }
+  });
+</script>
